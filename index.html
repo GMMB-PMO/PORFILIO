@@ -189,12 +189,24 @@ function holidayFor(date, context){
  const key=iso(date).slice(5);
  const national=HOLIDAYS[key];
  if(national)return national;
- const rows=Array.isArray(context)?context:(context?[context]:[]);
- const paRows=rows.filter(r=>r && (r.region==="PA" || ["PRJ105","PRJ116","PRJ183","PRJ202"].includes(r.project)));
- if(!paRows.length)return "";
+ // O contexto pode ser uma lista de atividades ou os filtros atuais da tela.
+ const rows=Array.isArray(context)?context:(context?.rows||[]);
+ const selectedRegion=context?.region||"";
+ const selectedProject=context?.project||"";
+ const paProjectIds=["PRJ105","PRJ116","PRJ183","PRJ202"];
+ const hasPAContext=selectedRegion==="PA" || paProjectIds.includes(selectedProject) || rows.some(r=>r && (r.region==="PA" || paProjectIds.includes(r.project)));
+ if(!hasPAContext)return "";
  const state=PARA_STATE_HOLIDAYS[key];
  if(state)return state;
- const cities=new Set(paRows.flatMap(r=>PARA_PROJECT_CITIES[r.project]||[]));
+ let cities=new Set();
+ if(paProjectIds.includes(selectedProject)){
+  (PARA_PROJECT_CITIES[selectedProject]||[]).forEach(c=>cities.add(c));
+ } else {
+  rows.filter(r=>r && (r.region==="PA" || paProjectIds.includes(r.project)))
+      .forEach(r=>(PARA_PROJECT_CITIES[r.project]||[]).forEach(c=>cities.add(c)));
+  // Quando o filtro é Pará + todos os projetos, mostra os feriados das cidades cobertas pelo portfólio.
+  if(selectedRegion==="PA" && selectedProject==="ALL" && cities.size===0) paProjectIds.forEach(id=>(PARA_PROJECT_CITIES[id]||[]).forEach(c=>cities.add(c)));
+ }
  for(const city of cities){const holiday=PARA_CITY_HOLIDAYS[city]?.[key];if(holiday)return holiday;}
  return "";
 }
@@ -206,7 +218,8 @@ function render(){
  document.getElementById("prev").disabled=current<=new Date(2026,9,1);
  document.getElementById("next").disabled=current>=new Date(2027,11,1);
  let head='<tr><th class="fixed project">PROJETO</th><th class="fixed module">MÓDULO</th><th class="fixed theme">TEMA</th><th class="fixed study">ESTUDO / CAMPO</th><th class="fixed focal">PONTO FOCAL</th>';
- for(const d of dates){let w=d.getDay(),week=w===0||w===6,holiday=holidayFor(d,rows);head+=`<th class="dayhead ${week?'weekend':''} ${holiday?'holiday':''}" title="${esc(holiday)}">${String(d.getDate()).padStart(2,"0")}<br><small>${["DOM","SEG","TER","QUA","QUI","SEX","SÁB"][w]}</small></th>`}
+ const holidayContext={region:document.getElementById("region").value,project:document.getElementById("project").value,rows:allRows(document.getElementById("region").value)};
+ for(const d of dates){let w=d.getDay(),week=w===0||w===6,holiday=holidayFor(d,holidayContext);head+=`<th class="dayhead ${week?'weekend':''} ${holiday?'holiday':''}" title="${esc(holiday)}">${String(d.getDate()).padStart(2,"0")}<br><small>${["DOM","SEG","TER","QUA","QUI","SEX","SÁB"][w]}</small></th>`}
  thead.innerHTML=head+'</tr>';
  let scheduled=0,cancelled=0;
  if(!rows.length){tbody.innerHTML=`<tr><td colspan="${5+dates.length}" class="emptymsg">Nenhuma atividade encontrada para este mês e filtros.</td></tr>`}
