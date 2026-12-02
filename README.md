@@ -1,29 +1,25 @@
+[README.md](https://github.com/user-attachments/files/35757912/README.md)
 # Gestão de Saídas | Portfólio
 
-Aplicação web estática para visualização mensal da programação de saídas de campo e atividades por projeto.
+Aplicação web para consulta e gestão do calendário de saídas e atividades do portfólio.
 
-## Arquivos
+## Publicar no GitHub Pages
 
-- `index.html` — aplicação completa (HTML, CSS e JavaScript).
-- `README.md` — este guia.
-- `.gitignore` — arquivos locais que não devem ser enviados ao Git.
+1. Crie um repositório no GitHub.
+2. Envie os arquivos desta pasta para a raiz do repositório (`index.html`, `README.md` e `.nojekyll`).
+3. No repositório, acesse **Settings → Pages**.
+4. Em **Build and deployment**, selecione **Deploy from a branch**.
+5. Escolha a branch `main` e a pasta `/ (root)`, depois salve.
+6. Aguarde a publicação e abra o endereço informado pelo GitHub Pages.
 
-## Como publicar pelo GitHub Pages
+## Dependência externa
 
-1. Crie um repositório no GitHub (por exemplo, `gestao-saidas-portfolio`).
-2. Envie os arquivos deste pacote para a raiz do repositório. O arquivo principal deve continuar com o nome `index.html`.
-3. No repositório, abra **Settings → Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**.
-5. Selecione a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
-6. Aguarde a publicação. O GitHub exibirá o endereço do site na mesma página de Pages.
+A aplicação carrega o ExcelJS 4.4.0 por CDN (`cdn.jsdelivr.net`). A exportação e os recursos que dependem dessa biblioteca exigem conexão com a internet.
 
-## Observações importantes
+## Armazenamento e histórico
 
-- Esta versão é uma aplicação estática: o GitHub Pages hospeda os arquivos, mas não fornece banco de dados compartilhado nem autenticação.
-- Os dados locais do navegador ficam armazenados no próprio dispositivo/navegador e não são sincronizados automaticamente entre usuários.
-- A leitura de planilhas `.xlsx` depende da biblioteca ExcelJS carregada por CDN; portanto, é necessária conexão com a internet durante a importação.
-- Para uso colaborativo com histórico centralizado de versões, será necessário integrar um backend/banco de dados e autenticação.
+As importações, versões e dados locais são armazenados no navegador por meio de `localStorage` e `IndexedDB`. O GitHub Pages hospeda os arquivos estáticos, mas não sincroniza automaticamente esse histórico entre navegadores ou computadores. Limpar os dados do navegador pode apagar o histórico local.
 
-## Desenvolvimento local
+## Observação de segurança
 
-Basta abrir `index.html` em um navegador moderno. Para testar importação de planilhas, mantenha conexão com a internet para carregar a biblioteca externa.
+A senha de exclusão configurada na interface é uma proteção básica no lado do cliente. Como o código é público no repositório, ela pode ser encontrada por quem inspecionar os arquivos. Não use essa senha como mecanismo de segurança para dados sensíveis.
