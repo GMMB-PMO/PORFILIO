@@ -1,13 +1,20 @@
-[README.md](https://github.com/user-attachments/files/35761890/README.md)
+[README.md](https://github.com/user-attachments/files/35828376/README.md)
 # Gestão de Saídas | Portfólio
 
-Esta pasta contém a versão 13 do site, pronta para publicação no GitHub Pages.
+Aplicação estática para acompanhamento mensal da programação de saídas de campo e comparação de versões de planilhas Excel.
 
-## Publicação
+## Publicação no GitHub Pages
+
 1. Envie `index.html`, `README.md` e `.nojekyll` para a raiz do repositório existente.
-2. Substitua os arquivos de mesmo nome.
-3. Faça commit das alterações.
-4. No GitHub Pages, mantenha a configuração atual do repositório.
+2. Em **Settings → Pages**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`.
+3. Após o deploy, atualize o navegador com `Ctrl + F5`.
 
-## Observação sobre a Biblioteca de versões
-O código do site é o mesmo da versão 13 local. Os registros e arquivos da Biblioteca de versões são armazenados no navegador (localStorage/IndexedDB), portanto não são incluídos neste ZIP nem sincronizados automaticamente entre o arquivo local e o domínio do GitHub Pages. Para transferir versões já importadas, é necessário exportar os dados da biblioteca no navegador de origem e importá-los no site publicado, caso a aplicação ofereça essa função.
+## Destaques de alterações
+
+- Novas saídas: destaque verde na data em que foram incluídas.
+- Saídas removidas/canceladas: destaque vermelho na data que deixou de constar na nova versão.
+- O histórico exibe a coluna **Data impactada**; em remanejamentos, mostra a data anterior e a nova.
+
+## Armazenamento
+
+Esta versão é uma aplicação estática. Histórico, snapshots e arquivos Excel originais ficam no armazenamento local do navegador (localStorage/IndexedDB), não sincronizados entre dispositivos pelo GitHub Pages.
